@@ -1,0 +1,129 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+.body {
+    font-family: "Dosis", sans-serif;
+}
+
+.container {
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(
+      rgba(0, 0, 0, 0.4), 
+      rgba(148, 48, 48, 0.2),
+      rgba(167, 67, 67, 0.4)
+    ), 
+    url(images/bg.jpg) center no-repeat;
+    background-size: cover;
+}
+
+.navbar {
+    width: 300px;
+    height: 100%;
+    background-color: #262626;
+    position: fixed;
+    top: 0;
+    /*hide the nabbar by default*/
+    right: -300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 20% 0 0 60%;
+    /*make the transition smoother*/
+    transition: right 0.8s cubic-bezier(1, 0, 0, 1);
+}
+
+/*navbar displayed when clicked*/
+.change {
+    right: 0;
+}
+
+.hamburger-menu {
+    width: 35px;
+    height: 30px;
+    position: fixed;
+    top: 50px;
+    right: 50px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+}
+
+.line {
+    width: 100%;
+    height: 3px;
+    background-color: chocolate;
+    /* make the changing smoother*/
+    transition: all 0.8s;
+}
+
+/* creates a X from the 3lines menu
+ and linked with js by the key word 'change' 
+ using js will transform the lines in X*/
+.change .line-1 {
+    transform: rotateZ(-405deg) translate(-8px, 6px);
+}
+/* line 2 needs to be hidden*/
+.change .line-2 {
+    opacity: 0;
+}
+.change .line-3 {
+    transform: rotateZ(405deg) translate(-8px, -6px);
+}
+
+
+
+.nav-list {
+    text-align: right;
+}
+
+.nav-item {
+    list-style: none;
+    margin: 25px;
+}
+
+.nav-link {
+    text-decoration: none;
+    font-size: 22px;
+    color: #eee;
+    font-weight: 300;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    position: relative;
+    padding: 3px 0;
+}
+
+/* creates the underline*/
+.nav-link::before, 
+.nav-link::after {
+    content: "";
+    width: 100%;
+    height: 2px;
+    background-color: chocolate;
+    position: absolute;
+    left: 0;
+    /*Hide the lines by default-apper when hoover*/
+    transform: scaleX(0);
+    /*makes the effect smoother*/
+    transition: transform 0.5s;
+}
+
+.nav-link::after {
+    bottom: 0;
+    /*the direction lines will start*/
+    transform-origin: right;
+}
+
+.nav-link::before {
+    top: 0;
+    /*the direction lines will start*/
+    transform-origin: left;
+}
+
+.nav-link:hover::before,
+.nav-link:hover::after {
+    transform: scaleX(1);
+} 
